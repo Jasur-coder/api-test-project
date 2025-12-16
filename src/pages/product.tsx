@@ -1,6 +1,7 @@
 import { baseUrl, getData } from "@/api/https";
 import PopularProducts from "@/components/popular-products";
 import ProductInfo from "@/components/product-info";
+import ProductReviews from "@/components/product-reviews";
 import ProductSwiper from "@/components/product-swiper";
 import type { ProductI } from "@/components/type";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -50,29 +51,25 @@ const Product = () => {
                 discountPercentage={data.discountPercentage}
                 price={data.price}
               />
-              <ProductInfo 
+              <ProductInfo
                 rating={data.rating}
-                title={data.title}/>
+                title={data.title}
+                availabilityStatus={data.availabilityStatus}
+                brand={data.brand}
+                shippingInformation={data.shippingInformation}
+                stock={data.stock}
+                warrantyInformation={data.warrantyInformation}/> 
               </>
             )}
           </div>
+          <hr className="mt-6 border-b-3"/>
         </div>
         <div className="container">
           <div className="flex flex-col gap-5 mt-10">
+            <h2 className="font-bold text-2xl">Отзывы</h2>
             {Array.isArray(data?.reviews) &&
               data.reviews.map((el) => (
-                <div>
-                  <p>{el.reviewerName}</p>
-
-                  <StarRating
-                    initialRating={el.rating}
-                    isHalfRatingEnabled={true}
-                    dimension={7}
-                    isReadOnly={true}
-                  />
-                  <p>{el.comment}</p>
-                  <p>{el.date}</p>
-                </div>
+                <ProductReviews comment={el.comment} date={el.date} rating={el.rating} reviewerEmail={el.reviewerEmail} reviewerName={el.reviewerName}/>
               ))}
           </div>
         </div>

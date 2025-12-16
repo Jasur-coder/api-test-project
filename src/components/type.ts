@@ -99,4 +99,9 @@ export interface Meta {
 export interface ProductInfoPropsI {
     title: string;
     rating: number;
+    brand: string;
+    stock: number;
+    warrantyInformation: string;
+    shippingInformation: string;
+    availabilityStatus: string;
 }

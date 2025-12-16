@@ -63,7 +63,7 @@ const ProductSwiper = ({ thumbnail, images, price, discountPercentage }: Product
         )}
       </Swiper>
       <div className="flex mt-5 flex-col items-center">
-        <span className="text-2xl text-red-500">-{discountPercentage}%</span>
+        <div className="px-1 py-0.5 bg-red-500 rounded-3xl"><span className="text-2xl text-gray-50 font-bold">-{discountPercentage}%</span></div>
         <span className="text-4xl font-bold">{currency}</span>
       </div>
     </div>
